@@ -1,4 +1,55 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Quiz App - React Native CLI
+
+A personal quiz app built with React Native CLI (no Expo) featuring multiple categories, timed questions, and score tracking.
+
+## Features
+
+- **Home Screen**: Displays your current score and available quiz categories
+- **Quiz Screen**:
+  - 10-second timer per question
+  - Multiple choice questions
+  - Real-time answer validation
+  - No repeated questions (tracks right/wrong answers)
+- **Score System**: Score equals the number of correctly answered questions
+- **No Authentication**: Simple, personal use app
+
+## Project Structure
+
+```
+QuizApp/
+├── src/
+│   ├── context/
+│   │   └── QuizContext.tsx      # State management for quiz data
+│   ├── screens/
+│   │   ├── HomeScreen.tsx       # Main screen with categories
+│   │   └── QuizScreen.tsx       # Quiz playing screen
+│   ├── types/
+│   │   ├── index.ts             # Quiz data types
+│   │   └── navigation.ts        # Navigation types
+│   └── data/
+│       └── quizzes.json         # Quiz questions (1000 unique)
+├── App.tsx                      # Main app entry with navigation setup
+└── package.json
+```
+
+## How It Works
+
+1. **Category Selection**: User selects a quiz category from the home screen
+2. **Quiz Logic**:
+   - Questions are filtered by selected category
+   - Already answered questions (right or wrong) are excluded
+   - Timer starts at 10 seconds for each question
+   - If time runs out, question is marked as wrong
+   - After answering, the correct answer is shown
+   - User proceeds to next question
+3. **Scoring**: Score increments only for correct answers
+
+## Tech Stack
+
+- **React Native 0.81.4** (CLI)
+- **React Navigation** (Native Stack)
+- **Context API** for state management
+- **TypeScript** for type safety
 
 # Getting Started
 
